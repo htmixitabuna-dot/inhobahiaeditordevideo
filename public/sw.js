@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inho-bahia-pro-v1';
+const CACHE_NAME = 'inho-bahia-pro-v2';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

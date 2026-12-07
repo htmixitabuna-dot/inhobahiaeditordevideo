@@ -3871,6 +3871,253 @@
       pointer-events: none;
       z-index: 9;
     }
+
+    /* ======================== WEB AUTH & ACCOUNT GATE ======================== */
+    #webAuthLoadingOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: radial-gradient(circle at 50% 25%, rgba(147, 51, 234, 0.25), transparent 55%), #06040B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      color: var(--text-1);
+    }
+    .web-auth-spinner {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid rgba(192, 132, 252, 0.22);
+      border-top-color: #C084FC;
+      animation: webAuthSpin 0.85s linear infinite;
+    }
+    @keyframes webAuthSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #webAuthScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(147, 51, 234, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16), transparent 40%),
+        linear-gradient(180deg, #140B29 0%, #06040B 65%, #0A0614 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .web-auth-shell {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: auto;
+    }
+    .web-auth-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .web-auth-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(192, 132, 252, 0.65);
+      background: #150F24;
+      box-shadow: 0 12px 32px rgba(147, 51, 234, 0.35);
+    }
+    .web-auth-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .web-auth-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #F8F7FC;
+      letter-spacing: -0.02em;
+    }
+    .web-auth-subtitle {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #D8B4FE;
+      line-height: 1.4;
+    }
+    .web-auth-card {
+      background: rgba(21, 15, 36, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .web-auth-alert {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+    .web-auth-alert.error {
+      background: #3F1320;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #FECACA;
+    }
+    .web-auth-alert.info {
+      background: #0E3329;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #A7F3D0;
+    }
+    .web-auth-terms-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0D0916;
+      border: 1px solid #43326B;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .web-auth-terms-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #A855F7;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .web-auth-btn-google {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #1F2937;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .web-auth-btn-google:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .web-auth-btn-outline {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 16px;
+      background: #150F24;
+      border: 1.5px solid rgba(216, 180, 254, 0.6);
+      color: #F8F7FC;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .web-auth-btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7C3AED, #9333EA);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(147, 51, 234, 0.4);
+    }
+    .web-auth-btn-link {
+      width: 100%;
+      min-height: 44px;
+      color: #D8B4FE;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .web-auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .web-auth-field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #D8B4FE;
+    }
+    .web-auth-field input {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 13px;
+      background: #0D0916;
+      border: 1px solid #3E2D63;
+      color: #F8F7FC;
+      padding: 0 13px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .web-auth-field input:focus {
+      border-color: #C084FC;
+      box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.22);
+    }
+    .web-auth-footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+    .web-account-avatar-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: #2B1B4E;
+      border: 2px solid #D8B4FE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #D8B4FE;
+      overflow: hidden;
+    }
+    .web-account-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .btn-web-signout {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1.5px solid rgba(248, 113, 113, 0.55);
+      color: #FECACA;
+      font-weight: 800;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -3880,8 +4127,140 @@
   <input type="file" id="imageFileInput" accept="image/*" class="hidden" />
   <input type="file" id="audioFileInput" accept="audio/*" class="hidden" />
 
+  <!-- ======================== WEB AUTH LOADING OVERLAY ======================== -->
+  <div id="webAuthLoadingOverlay" class="hidden">
+    <div class="web-auth-spinner"></div>
+    <div style="font-weight:700; font-size:0.95rem; color:#E9D5FF;">Verificando sua sessão...</div>
+  </div>
+
+  <!-- ======================== WEB AUTH SCREEN (/login) ======================== -->
+  <section id="webAuthScreen" class="hidden" aria-label="Tela de Login e Cadastro">
+    <div class="web-auth-shell">
+      <div class="web-auth-hero">
+        <div class="web-auth-logo">
+          <img src="/assets/aistudio/IMG-20261130-WA3236_8be4ee9e.jpg" onerror="this.onerror=null;this.src='public/assets/aistudio/IMG-20261130-WA3236_8be4ee9e.jpg';" alt="Logo Editor Pro Inho Bahia" />
+        </div>
+        <h1 class="web-auth-title">Editor Pro Inho Bahia</h1>
+        <p id="webAuthSubtitle" class="web-auth-subtitle">Entre para salvar seus vídeos</p>
+      </div>
+
+      <div class="web-auth-card">
+        <div id="webAuthErrorBox" class="web-auth-alert error hidden"></div>
+        <div id="webAuthInfoBox" class="web-auth-alert info hidden"></div>
+
+        <!-- MODO LANDING -->
+        <div id="webAuthLandingPane" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="web-auth-terms-box">
+            <input type="checkbox" id="chkWebAuthTermsLanding" />
+            <div style="font-size:0.82rem; color:var(--text-1); line-height:1.4;">
+              <label for="chkWebAuthTermsLanding" style="cursor:pointer; font-weight:600;">Li e aceito os Termos de Uso e a Política de Privacidade</label>
+              <div style="display:flex; gap:14px; margin-top:4px;">
+                <button type="button" class="btn-web-open-legal" data-legal-doc="terms" style="color:#D8B4FE; font-weight:700; text-decoration:underline; font-size:0.78rem; padding:2px 0;">Ler Termos</button>
+                <button type="button" class="btn-web-open-legal" data-legal-doc="privacy" style="color:#D8B4FE; font-weight:700; text-decoration:underline; font-size:0.78rem; padding:2px 0;">Ler Privacidade</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btnWebGoogleSignIn" type="button" class="web-auth-btn-google" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.4 0 10.6 0 12s.6 3.6 1.6 5.6l3.7-2.8z"/>
+              <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+            </svg>
+            <span id="btnWebGoogleLabel">Continuar com Google</span>
+          </button>
+
+          <button id="btnWebGoRegister" type="button" class="web-auth-btn-outline">
+            <span>✉</span>
+            <span>Criar conta com E-mail e Senha</span>
+          </button>
+
+          <div id="webAuthTermsHint" style="text-align:center; font-size:0.78rem; color:#FDE68A;">
+            Aceite os Termos de Uso e a Política de Privacidade para liberar o login com Google.
+          </div>
+
+          <button id="btnWebGoLogin" type="button" class="web-auth-btn-link">
+            Já tem conta? Entrar
+          </button>
+        </div>
+
+        <!-- MODO CADASTRO -->
+        <form id="webAuthRegisterForm" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="btnWebRegBack" class="icon-btn-sm" title="Voltar">←</button>
+            <strong style="font-size:1.05rem;">Criar Conta</strong>
+          </div>
+          <div class="web-auth-field">
+            <label for="webRegName">Nome</label>
+            <input id="webRegName" type="text" autocomplete="name" placeholder="Seu nome" required />
+          </div>
+          <div class="web-auth-field">
+            <label for="webRegEmail">E-mail</label>
+            <input id="webRegEmail" type="email" autocomplete="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="web-auth-field">
+            <label for="webRegPassword">Senha (mínimo 8 caracteres)</label>
+            <input id="webRegPassword" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required />
+          </div>
+          <div class="web-auth-field">
+            <label for="webRegConfirm">Confirmar Senha</label>
+            <input id="webRegConfirm" type="password" autocomplete="new-password" placeholder="Repita a senha" required />
+          </div>
+          <div class="web-auth-terms-box">
+            <input type="checkbox" id="chkWebAuthTermsReg" />
+            <div style="font-size:0.82rem; color:var(--text-1); line-height:1.4;">
+              <label for="chkWebAuthTermsReg" style="cursor:pointer; font-weight:600;">Li e aceito os Termos de Uso e a Política de Privacidade</label>
+              <div style="display:flex; gap:14px; margin-top:4px;">
+                <button type="button" class="btn-web-open-legal" data-legal-doc="terms" style="color:#D8B4FE; font-weight:700; text-decoration:underline; font-size:0.78rem; padding:2px 0;">Ler Termos</button>
+                <button type="button" class="btn-web-open-legal" data-legal-doc="privacy" style="color:#D8B4FE; font-weight:700; text-decoration:underline; font-size:0.78rem; padding:2px 0;">Ler Privacidade</button>
+              </div>
+            </div>
+          </div>
+          <button id="btnWebRegisterSubmit" type="submit" class="web-auth-btn-primary" disabled>
+            Criar Conta e Continuar
+          </button>
+          <button id="btnWebRegToLogin" type="button" class="web-auth-btn-link">
+            Já tem conta? Entrar
+          </button>
+        </form>
+
+        <!-- MODO LOGIN -->
+        <form id="webAuthLoginForm" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="btnWebLoginBack" class="icon-btn-sm" title="Voltar">←</button>
+            <strong style="font-size:1.05rem;">Entrar na Conta</strong>
+          </div>
+          <div class="web-auth-field">
+            <label for="webLoginEmail">E-mail</label>
+            <input id="webLoginEmail" type="email" autocomplete="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="web-auth-field">
+            <label for="webLoginPassword">Senha</label>
+            <input id="webLoginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required />
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button id="btnWebForgotPassword" type="button" style="color:#D8B4FE; font-weight:700; font-size:0.84rem; padding:4px 0;">
+              Esqueci minha senha
+            </button>
+          </div>
+          <button id="btnWebLoginSubmit" type="submit" class="web-auth-btn-primary">
+            Entrar
+          </button>
+          <button id="btnWebLoginToReg" type="button" class="web-auth-btn-link">
+            Não tem conta? Criar conta
+          </button>
+        </form>
+      </div>
+
+      <div class="web-auth-footer-note">
+        Sem CPF, sem telefone. Seus vídeos ficam salvos apenas na sua conta.
+      </div>
+    </div>
+  </section>
+
   <!-- ======================== HOME SCREEN ======================== -->
-  <section id="homeScreen">
+  <section id="homeScreen" class="hidden">
     <header class="home-header">
       <div class="brand">
         <div class="brand-logo">
@@ -3926,7 +4305,10 @@
               <div id="libAccountName" style="font-weight:800; font-size:0.96rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Minha Biblioteca</div>
               <div id="libAccountEmail" style="font-size:0.8rem; color:#C084FC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Biblioteca de: conta conectada</div>
             </div>
-            <button id="btnLibManageAccount" type="button" style="min-height:38px; padding:0 12px; border-radius:10px; background:rgba(147,51,234,0.28); border:1px solid rgba(192,132,252,0.5); color:#F3E8FF; font-size:0.75rem; font-weight:700; cursor:pointer;">Minha Conta</button>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <button id="btnLibManageAccount" type="button" style="min-height:38px; padding:0 12px; border-radius:10px; background:rgba(147,51,234,0.28); border:1px solid rgba(192,132,252,0.5); color:#F3E8FF; font-size:0.75rem; font-weight:700; cursor:pointer;">Minha Conta</button>
+              <button id="btnQuickSignOutWeb" type="button" class="hidden" style="min-height:38px; padding:0 12px; border-radius:10px; background:rgba(239,68,68,0.18); border:1px solid rgba(248,113,113,0.5); color:#FECACA; font-size:0.75rem; font-weight:700; cursor:pointer;">Sair</button>
+            </div>
           </div>
           <div class="lib-hero-top">
             <div>
@@ -4925,6 +5307,50 @@
     </div>
   </div>
 
+  <!-- ======================== WEB ACCOUNT MODAL (PERFIL & SAIR) ======================== -->
+  <div id="webAccountModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px; width:94%;">
+      <div class="modal-head">
+        <h3>Minha Conta (Perfil)</h3>
+        <button id="btnCloseWebAccountModal" class="icon-btn-sm" title="Fechar">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:8px 0;">
+        <div id="webAccountAvatarLg" class="web-account-avatar-lg">C</div>
+        <div id="webAccountNameLg" style="font-size:1.12rem; font-weight:800; color:#fff;">Criador</div>
+        <div id="webAccountEmailLg" style="font-size:0.86rem; color:var(--text-2);"></div>
+        <div id="webAccountTypePill" style="padding:5px 12px; border-radius:99px; background:#251646; border:1px solid rgba(216,180,254,0.45); color:#D8B4FE; font-size:0.76rem; font-weight:700;">Conta</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#0D0916; border:1px solid var(--border); border-radius:14px; padding:12px; text-align:center;">
+        <div>
+          <div id="webAccountMediaCount" style="font-size:1.2rem; font-weight:800; color:#fff;">0</div>
+          <div style="font-size:0.75rem; color:var(--text-2);">Vídeos / Mídias</div>
+        </div>
+        <div>
+          <div id="webAccountProjectCount" style="font-size:1.2rem; font-weight:800; color:#fff;">0</div>
+          <div style="font-size:0.75rem; color:var(--text-2);">Projetos Salvos</div>
+        </div>
+      </div>
+      <button id="btnWebSignOut" type="button" class="btn-web-signout">
+        <span>🚪</span>
+        <span>Sair</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== WEB LEGAL DOCUMENT MODAL ======================== -->
+  <div id="webLegalModal" class="modal-backdrop hidden" style="z-index: 9999;">
+    <div class="modal-card" style="max-width:560px; width:95%; max-height:86vh; display:flex; flex-direction:column;">
+      <div class="modal-head">
+        <h3 id="webLegalModalTitle">Termos de Uso</h3>
+        <button id="btnCloseWebLegalModal" class="icon-btn-sm" title="Fechar">✕</button>
+      </div>
+      <div id="webLegalModalBody" style="overflow-y:auto; padding-right:6px; display:flex; flex-direction:column; gap:12px; font-size:0.85rem; line-height:1.5; color:var(--text-2);"></div>
+      <button id="btnAcceptWebLegalModal" type="button" class="web-auth-btn-primary" style="margin-top:8px;">
+        Li e Aceito
+      </button>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -5262,12 +5688,22 @@
           const st = JSON.parse(window.AndroidBridge.getAuthStatusJson() || '{}');
           if (st.uid) return 'EditorProInhoBahiaDB_' + String(st.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
         }
+        const webUid = (typeof state !== 'undefined' && state?.authStatus?.uid) || localStorage.getItem('inho_auth_uid') || '';
+        if (webUid) return 'EditorProInhoBahiaDB_' + String(webUid).replace(/[^a-zA-Z0-9_-]/g, '_');
       } catch (_) {}
-      return 'EditorProInhoBahiaDB';
+      return 'EditorProInhoBahiaDB_unauthenticated';
     }
-    const DB_NAME = getScopedDbName();
+    let DB_NAME = getScopedDbName();
     const DB_VERSION = 3;
     let dbPromise = null;
+
+    function resetScopedDB() {
+      if (dbPromise) {
+        dbPromise.then(db => { try { db.close(); } catch (_) {} }).catch(() => {});
+      }
+      dbPromise = null;
+      DB_NAME = getScopedDbName();
+    }
 
     function openDB() {
       if (dbPromise) return dbPromise;
@@ -16189,6 +16625,7 @@
     }
 
     async function loadRecentProjects() {
+      if (!isAuthenticatedSession()) return;
       const listEl = document.getElementById('recentProjectsList');
       const allProjects = await loadAllProjectsMerged();
       const projects = allProjects.filter(p => !p.trashed);
@@ -16271,6 +16708,7 @@
     }
 
     async function openProjectObject(proj) {
+      if (!requireAuthenticatedAction()) return;
       proj.images = proj.images || [];
       proj.clips = proj.clips || [];
       proj.texts = proj.texts || [];
@@ -16432,6 +16870,7 @@
     let pendingCreateNew = false;
     let pendingLibraryOnly = false;
     function triggerVideoPicker(createNew, libraryOnly = false) {
+      if (!requireAuthenticatedAction()) return;
       pendingCreateNew = createNew;
       pendingLibraryOnly = libraryOnly;
       if (window.AndroidBridge && typeof window.AndroidBridge.pickLibraryMedia === 'function') {
@@ -16446,6 +16885,7 @@
     }
 
     function triggerImagePicker(libraryOnly = false) {
+      if (!requireAuthenticatedAction()) return;
       pendingLibraryOnly = !!libraryOnly;
       if (window.AndroidBridge && typeof window.AndroidBridge.pickLibraryMedia === 'function' && !pendingBgImageUpload) {
         const pid = (!libraryOnly && state.project) ? state.project.id : '';
@@ -16459,6 +16899,7 @@
     }
 
     function triggerAudioPicker(libraryOnly = false) {
+      if (!requireAuthenticatedAction()) return;
       pendingLibraryOnly = !!libraryOnly;
       if (window.AndroidBridge && typeof window.AndroidBridge.pickLibraryMedia === 'function') {
         const pid = (!libraryOnly && state.project) ? state.project.id : '';
@@ -16989,6 +17430,7 @@
     }
 
     async function renderHomeLibraryView() {
+      if (!isAuthenticatedSession()) return;
       await refreshLibraryData();
       const foldersEl = document.getElementById('homeLibFoldersContainer');
       const gridEl = document.getElementById('homeLibGrid');
@@ -17031,6 +17473,7 @@
     }
 
     async function renderHomeTrashView() {
+      if (!isAuthenticatedSession()) return;
       await refreshLibraryData();
       const allProjects = await loadAllProjectsMerged();
       const trashedMedia = (state.libraryItems || []).filter(x => !!x.trashed);
@@ -17110,6 +17553,7 @@
     }
 
     function switchHomeTab(tab) {
+      if (!requireAuthenticatedAction()) return;
       state.homeTab = tab;
       document.getElementById('homeTabLibrary').classList.toggle('hidden', tab !== 'library');
       document.getElementById('homeTabProjects').classList.toggle('hidden', tab !== 'projects');
@@ -17254,8 +17698,11 @@
 
     window.onNativeAuthChanged = (status) => {
       updateCloudAuthUI(status);
-      renderHomeCurrentTab();
-      if (state.activeTool === 'library' || state.activeTool === 'filters') renderActiveToolPanel();
+      enforceAuthGuard();
+      if (isAuthenticatedSession()) {
+        renderHomeCurrentTab();
+        if (state.activeTool === 'library' || state.activeTool === 'filters') renderActiveToolPanel();
+      }
     };
 
     window.onNativeCloudSynced = () => {
@@ -17327,16 +17774,18 @@
     });
 
     function openMyAccountScreenFromWeb() {
+      if (!requireAuthenticatedAction()) return;
       if (window.AndroidBridge?.openMyAccount) {
         window.AndroidBridge.openMyAccount();
       } else if (window.AndroidBridge?.triggerGoogleSignIn) {
         window.AndroidBridge.triggerGoogleSignIn();
       } else {
-        showToast('Gerenciamento de conta disponível no aplicativo Android');
+        openWebAccountModal();
       }
     }
     document.getElementById('btnCloudAuth').onclick = openMyAccountScreenFromWeb;
     document.getElementById('btnLibManageAccount').onclick = openMyAccountScreenFromWeb;
+    document.getElementById('btnQuickSignOutWeb')?.addEventListener('click', () => signOutWebSession());
 
     document.querySelectorAll('#homeBottomNav .home-nav-btn').forEach(btn => {
       btn.onclick = () => switchHomeTab(btn.dataset.homeTab);
@@ -17537,11 +17986,21 @@
       ['videoTrackRow', 'imageTrackRow', 'audioTrackRow'].forEach(id => document.getElementById(id)?.classList.remove('lib-drop-target'));
     });
 
-    document.getElementById('btnImportHome').onclick = () => triggerVideoPicker(true, false);
-    document.getElementById('btnPreviewImport').onclick = () => triggerVideoPicker(false, false);
-    document.getElementById('btnCreateDemoClip').onclick = generateDemoClip;
+    document.getElementById('btnImportHome').onclick = () => {
+      if (!requireAuthenticatedAction()) return;
+      triggerVideoPicker(true, false);
+    };
+    document.getElementById('btnPreviewImport').onclick = () => {
+      if (!requireAuthenticatedAction()) return;
+      triggerVideoPicker(false, false);
+    };
+    document.getElementById('btnCreateDemoClip').onclick = () => {
+      if (!requireAuthenticatedAction()) return;
+      generateDemoClip();
+    };
 
     document.getElementById('btnNewProject').onclick = () => {
+      if (!requireAuthenticatedAction()) return;
       document.getElementById('newProjectModal').classList.remove('hidden');
     };
     document.getElementById('btnCloseNewModal').onclick = () => {
@@ -17554,6 +18013,7 @@
       };
     });
     document.getElementById('btnConfirmNewProject').onclick = async () => {
+      if (!requireAuthenticatedAction()) return;
       const name = document.getElementById('newProjectName').value.trim() || 'Novo Projeto';
       document.getElementById('newProjectModal').classList.add('hidden');
       await openProjectObject(makeEmptyProject(name, state.newRatio));
@@ -18885,6 +19345,14 @@
         const ctrl = e.ctrlKey || e.metaKey;
 
         if (e.key === 'Escape') {
+          if (!document.getElementById('webLegalModal')?.classList.contains('hidden')) {
+            document.getElementById('webLegalModal').classList.add('hidden');
+            return;
+          }
+          if (!document.getElementById('webAccountModal')?.classList.contains('hidden')) {
+            document.getElementById('webAccountModal').classList.add('hidden');
+            return;
+          }
           if (!document.getElementById('cropModal').classList.contains('hidden')) { closeCropModal(); return; }
           if (state.fxDrag) { cancelFxDrag(); return; }
           if (scModal && !scModal.classList.contains('hidden')) { scModal.classList.add('hidden'); return; }
@@ -18972,6 +19440,7 @@
         e.preventDefault();
         fileDragDepth = 0;
         dropOverlay?.classList.add('hidden');
+        if (!requireAuthenticatedAction()) return;
         const files = Array.from(e.dataTransfer?.files || []);
         const homeVisible = !document.getElementById('homeScreen').classList.contains('hidden');
         let firstNew = homeVisible || !state.project;
@@ -19018,6 +19487,510 @@
       }
     }
 
+    /* ================================================================
+       17. WEB FIREBASE AUTHENTICATION & STRICT ROUTE GUARD
+    ================================================================ */
+    const WEB_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCVK5nK4Xu2HkVvwCJM2_GmhhT9qj5zbno",
+      authDomain: "gen-lang-client-0031291396.firebaseapp.com",
+      projectId: "gen-lang-client-0031291396",
+      storageBucket: "gen-lang-client-0031291396.firebasestorage.app",
+      messagingSenderId: "134695403003"
+    };
+    const WEB_AUTH_UID_KEY = 'inho_auth_uid';
+    const WEB_AUTH_TOKEN_KEY = 'inho_auth_token';
+    const WEB_AUTH_EMAIL_KEY = 'inho_auth_email';
+
+    let webAuthCurrentUser = null;
+    let webAuthChecking = !isNativeAndroidShell() && !!localStorage.getItem(WEB_AUTH_UID_KEY);
+    let webAuthBusy = false;
+    let webAuthAcceptedTerms = false;
+    let webAuthMode = 'landing'; // 'landing' | 'register' | 'login'
+    let webFirebaseInitialized = false;
+
+    function isNativeAndroidShell() {
+      return !!(window.AndroidBridge && typeof window.AndroidBridge.getAuthStatusJson === 'function');
+    }
+
+    function isAuthenticatedSession() {
+      if (isNativeAndroidShell()) {
+        return !!(state.authStatus?.signedIn && state.authStatus?.uid);
+      }
+      const storedUid = localStorage.getItem(WEB_AUTH_UID_KEY);
+      return !!(
+        webAuthCurrentUser &&
+        webAuthCurrentUser.uid &&
+        storedUid === webAuthCurrentUser.uid &&
+        state.authStatus?.signedIn &&
+        state.authStatus?.uid === webAuthCurrentUser.uid
+      );
+    }
+
+    function updateProtectedButtonsState(authed) {
+      ['btnNewProject', 'btnImportHome', 'btnLibAddVideo', 'btnLibAddPhoto', 'btnLibAddAudio'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !authed;
+      });
+      const quickSignOutBtn = document.getElementById('btnQuickSignOutWeb');
+      if (quickSignOutBtn) {
+        quickSignOutBtn.classList.toggle('hidden', isNativeAndroidShell() || !authed);
+      }
+    }
+
+    function hideAllProtectedScreensAndModals() {
+      [
+        'homeScreen', 'editorScreen', 'newProjectModal', 'exportModal',
+        'fxAdjustModal', 'cropModal', 'scenePickerModal', 'duplicateMediaModal',
+        'confirmDeleteModal', 'shortcutsModal', 'speedCurveModal', 'webAccountModal'
+      ].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      stopPlayback();
+      stopPreviewMusic();
+    }
+
+    function clearWebSessionStorage() {
+      localStorage.removeItem(WEB_AUTH_UID_KEY);
+      localStorage.removeItem(WEB_AUTH_TOKEN_KEY);
+      localStorage.removeItem(WEB_AUTH_EMAIL_KEY);
+    }
+
+    function enforceAuthGuard() {
+      const authed = isAuthenticatedSession();
+      updateProtectedButtonsState(authed);
+
+      if (isNativeAndroidShell()) {
+        document.getElementById('webAuthLoadingOverlay')?.classList.add('hidden');
+        document.getElementById('webAuthScreen')?.classList.add('hidden');
+        if (!authed) {
+          hideAllProtectedScreensAndModals();
+        } else if (document.getElementById('editorScreen')?.classList.contains('hidden')) {
+          document.getElementById('homeScreen')?.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (webAuthChecking) {
+        hideAllProtectedScreensAndModals();
+        document.getElementById('webAuthScreen')?.classList.add('hidden');
+        document.getElementById('webAuthLoadingOverlay')?.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('webAuthLoadingOverlay')?.classList.add('hidden');
+
+      if (!authed) {
+        clearWebSessionStorage();
+        hideAllProtectedScreensAndModals();
+        document.getElementById('webAuthScreen')?.classList.remove('hidden');
+        if (window.location.pathname !== '/login') {
+          try { window.history.replaceState(null, '', '/login'); } catch (_) {}
+        }
+      } else {
+        document.getElementById('webAuthScreen')?.classList.add('hidden');
+        if (window.location.pathname === '/login') {
+          try { window.history.replaceState(null, '', '/'); } catch (_) {}
+        }
+        if (document.getElementById('editorScreen')?.classList.contains('hidden')) {
+          document.getElementById('homeScreen')?.classList.remove('hidden');
+        }
+      }
+    }
+
+    function requireAuthenticatedAction() {
+      if (isAuthenticatedSession()) return true;
+      enforceAuthGuard();
+      showToast('Faça login para acessar o editor.');
+      return false;
+    }
+
+    function setWebAuthFeedback(errorMsg, infoMsg) {
+      const errEl = document.getElementById('webAuthErrorBox');
+      const infoEl = document.getElementById('webAuthInfoBox');
+      if (errEl) {
+        errEl.textContent = errorMsg || '';
+        errEl.classList.toggle('hidden', !errorMsg);
+      }
+      if (infoEl) {
+        infoEl.textContent = infoMsg || '';
+        infoEl.classList.toggle('hidden', !infoMsg);
+      }
+    }
+
+    function syncTermsCheckboxesUI() {
+      const c1 = document.getElementById('chkWebAuthTermsLanding');
+      const c2 = document.getElementById('chkWebAuthTermsReg');
+      if (c1) c1.checked = webAuthAcceptedTerms;
+      if (c2) c2.checked = webAuthAcceptedTerms;
+      const gBtn = document.getElementById('btnWebGoogleSignIn');
+      const rBtn = document.getElementById('btnWebRegisterSubmit');
+      const hint = document.getElementById('webAuthTermsHint');
+      if (gBtn) gBtn.disabled = !webAuthAcceptedTerms || webAuthBusy;
+      if (rBtn) rBtn.disabled = !webAuthAcceptedTerms || webAuthBusy;
+      if (hint) hint.classList.toggle('hidden', webAuthAcceptedTerms);
+    }
+
+    function setWebAuthMode(nextMode) {
+      webAuthMode = nextMode;
+      setWebAuthFeedback('', '');
+      document.getElementById('webAuthLandingPane')?.classList.toggle('hidden', nextMode !== 'landing');
+      document.getElementById('webAuthRegisterForm')?.classList.toggle('hidden', nextMode !== 'register');
+      document.getElementById('webAuthLoginForm')?.classList.toggle('hidden', nextMode !== 'login');
+      const sub = document.getElementById('webAuthSubtitle');
+      if (sub) {
+        sub.textContent =
+          nextMode === 'register'
+            ? 'Crie sua conta para ter sua própria Biblioteca de Mídia na nuvem'
+            : (nextMode === 'login' ? 'Entre para acessar seus vídeos e projetos salvos' : 'Entre para salvar seus vídeos');
+      }
+      syncTermsCheckboxesUI();
+    }
+
+    function setWebAuthBusy(busy, googleLabel) {
+      webAuthBusy = busy;
+      const gLbl = document.getElementById('btnWebGoogleLabel');
+      if (gLbl) gLbl.textContent = googleLabel || (busy ? 'Conectando com Google...' : 'Continuar com Google');
+      ['btnWebGoRegister', 'btnWebGoLogin', 'btnWebLoginSubmit', 'btnWebForgotPassword'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = busy;
+      });
+      syncTermsCheckboxesUI();
+    }
+
+    function translateFirebaseAuthError(err) {
+      const code = String(err?.code || '').toLowerCase();
+      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+        return 'E-mail ou senha incorretos.';
+      }
+      if (code.includes('email-already-in-use')) {
+        return 'Este e-mail já está cadastrado. Clique em "Já tem conta? Entrar".';
+      }
+      if (code.includes('weak-password')) {
+        return 'A senha precisa ter pelo menos 8 caracteres.';
+      }
+      if (code.includes('invalid-email')) {
+        return 'Digite um endereço de e-mail válido.';
+      }
+      if (code.includes('too-many-requests')) {
+        return 'Muitas tentativas seguidas. Aguarde um instante e tente novamente.';
+      }
+      if (code.includes('popup-closed-by-user') || code.includes('cancelled-popup-request')) {
+        return 'Login com Google cancelado.';
+      }
+      if (code.includes('unauthorized-domain')) {
+        return 'Domínio ainda não autorizado no Firebase Authentication. Adicione este domínio em Firebase Console > Authentication > Settings > Authorized domains.';
+      }
+      if (code.includes('operation-not-allowed')) {
+        return 'Este provedor de login precisa ser habilitado no Firebase Console > Authentication > Sign-in method.';
+      }
+      if (code.includes('network-request-failed')) {
+        return 'Falha de conexão com a internet. Tente novamente.';
+      }
+      return err?.message || 'Não foi possível concluir a autenticação.';
+    }
+
+    function openWebLegalModal(docType) {
+      const modal = document.getElementById('webLegalModal');
+      const titleEl = document.getElementById('webLegalModalTitle');
+      const bodyEl = document.getElementById('webLegalModalBody');
+      if (!modal || !titleEl || !bodyEl) return;
+      const isTerms = docType !== 'privacy';
+      titleEl.textContent = isTerms ? 'Termos de Uso' : 'Política de Privacidade';
+      const sections = isTerms
+        ? [
+            ['1. SOBRE O APP', 'Este aplicativo é uma ferramenta de edição de vídeo. O usuário é responsável por todo conteúdo que ele cria, edita, sobe e publica.'],
+            ['2. CONTA DO USUÁRIO', 'Para usar o app, o usuário deve criar uma conta com Google ou E-mail. O usuário é responsável por manter sua senha segura e não compartilhar sua conta.'],
+            ['3. ARMAZENAMENTO', 'Os vídeos, fotos e áudios do usuário ficam salvos na conta do usuário e/ou no armazenamento local vinculado à conta.'],
+            ['4. CONTEÚDO PROIBIDO', 'É proibido subir, editar ou compartilhar conteúdo ilegal, violento, que incentive crime, discurso de ódio ou que viole direitos autorais de terceiros.'],
+            ['5. CONTATO', 'Para dúvidas ou suporte: htmixitabuna@gmail.com']
+          ]
+        : [
+            ['1. QUAIS DADOS COLETAMOS', 'Nome, foto de perfil, e-mail, ID da conta e os vídeos/arquivos importados pelo usuário para edição.'],
+            ['2. PARA QUE USAMOS', 'Para autenticar sua conta, organizar sua Biblioteca pessoal e salvar seus projetos com segurança.'],
+            ['3. NÃO VENDEMOS DADOS', 'Não vendemos, alugamos ou compartilhamos dados pessoais ou vídeos do usuário com terceiros para propaganda.'],
+            ['4. SEGURANÇA E EXCLUSÃO', 'Usamos Firebase Authentication com regras de acesso por usuário. Você pode sair da conta a qualquer momento no perfil.']
+          ];
+      bodyEl.innerHTML = sections.map(([t, b]) => `
+        <div style="background:#0D0916; border:1px solid var(--border); border-radius:12px; padding:10px 12px;">
+          <div style="font-weight:800; color:#E9D5FF; margin-bottom:4px;">${escapeHtml(t)}</div>
+          <div>${escapeHtml(b)}</div>
+        </div>
+      `).join('');
+      modal.classList.remove('hidden');
+    }
+
+    async function openWebAccountModal() {
+      if (!requireAuthenticatedAction()) return;
+      await refreshLibraryData();
+      const projects = await loadAllProjectsMerged();
+      const st = state.authStatus || {};
+      const displayName = st.displayName || (st.email ? st.email.split('@')[0] : 'Criador');
+      renderAvatarContent(document.getElementById('webAccountAvatarLg'), st.photoUrl, displayName, st.email);
+      document.getElementById('webAccountNameLg').textContent = displayName;
+      document.getElementById('webAccountEmailLg').textContent = st.email || 'Sem e-mail';
+      document.getElementById('webAccountTypePill').textContent = st.accountType === 'google' ? 'Tipo de conta: Google' : 'Tipo de conta: E-mail e Senha';
+      document.getElementById('webAccountMediaCount').textContent = String((state.libraryItems || []).filter(m => !m.trashed).length);
+      document.getElementById('webAccountProjectCount').textContent = String((projects || []).filter(p => !p.trashed).length);
+      document.getElementById('webAccountModal')?.classList.remove('hidden');
+    }
+
+    async function signOutWebSession() {
+      try {
+        if (window.firebase?.auth) {
+          await window.firebase.auth().signOut();
+        }
+      } catch (_) {}
+      webAuthCurrentUser = null;
+      webAuthChecking = false;
+      clearWebSessionStorage();
+      state.authStatus = { signedIn: false, uid: '', email: '', displayName: '', photoUrl: '', accountType: 'google', driveConnected: false };
+      state.project = null;
+      state.libraryItems = [];
+      resetScopedDB();
+      updateCloudAuthUI(state.authStatus);
+      setWebAuthMode('landing');
+      enforceAuthGuard();
+      showToast('Sessão encerrada.');
+    }
+
+    function loadExternalScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Falha ao carregar ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function wireWebAuthUI() {
+      document.getElementById('chkWebAuthTermsLanding')?.addEventListener('change', (e) => {
+        webAuthAcceptedTerms = !!e.target.checked;
+        syncTermsCheckboxesUI();
+      });
+      document.getElementById('chkWebAuthTermsReg')?.addEventListener('change', (e) => {
+        webAuthAcceptedTerms = !!e.target.checked;
+        syncTermsCheckboxesUI();
+      });
+      document.querySelectorAll('.btn-web-open-legal').forEach(btn => {
+        btn.addEventListener('click', () => openWebLegalModal(btn.dataset.legalDoc || 'terms'));
+      });
+      document.getElementById('btnCloseWebLegalModal')?.addEventListener('click', () => {
+        document.getElementById('webLegalModal')?.classList.add('hidden');
+      });
+      document.getElementById('btnAcceptWebLegalModal')?.addEventListener('click', () => {
+        webAuthAcceptedTerms = true;
+        syncTermsCheckboxesUI();
+        document.getElementById('webLegalModal')?.classList.add('hidden');
+      });
+
+      document.getElementById('btnWebGoRegister')?.addEventListener('click', () => setWebAuthMode('register'));
+      document.getElementById('btnWebGoLogin')?.addEventListener('click', () => setWebAuthMode('login'));
+      document.getElementById('btnWebRegBack')?.addEventListener('click', () => setWebAuthMode('landing'));
+      document.getElementById('btnWebLoginBack')?.addEventListener('click', () => setWebAuthMode('landing'));
+      document.getElementById('btnWebRegToLogin')?.addEventListener('click', () => setWebAuthMode('login'));
+      document.getElementById('btnWebLoginToReg')?.addEventListener('click', () => setWebAuthMode('register'));
+
+      document.getElementById('btnCloseWebAccountModal')?.addEventListener('click', () => {
+        document.getElementById('webAccountModal')?.classList.add('hidden');
+      });
+      document.getElementById('btnWebSignOut')?.addEventListener('click', () => signOutWebSession());
+
+      document.getElementById('btnWebGoogleSignIn')?.addEventListener('click', async () => {
+        if (!webAuthAcceptedTerms) {
+          setWebAuthFeedback('Aceite os Termos de Uso e a Política de Privacidade para continuar.', '');
+          return;
+        }
+        if (!window.firebase?.auth) {
+          setWebAuthFeedback('Firebase Auth ainda não está pronto. Recarregue a página.', '');
+          return;
+        }
+        setWebAuthFeedback('', '');
+        setWebAuthBusy(true, 'Conectando com Google...');
+        try {
+          const provider = new window.firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          await window.firebase.auth().signInWithPopup(provider);
+        } catch (err) {
+          const code = String(err?.code || '').toLowerCase();
+          if (code.includes('popup-blocked')) {
+            try {
+              const provider = new window.firebase.auth.GoogleAuthProvider();
+              provider.setCustomParameters({ prompt: 'select_account' });
+              await window.firebase.auth().signInWithRedirect(provider);
+              return;
+            } catch (redirErr) {
+              setWebAuthFeedback(translateFirebaseAuthError(redirErr), '');
+            }
+          } else {
+            setWebAuthFeedback(translateFirebaseAuthError(err), '');
+          }
+        } finally {
+          setWebAuthBusy(false);
+        }
+      });
+
+      document.getElementById('webAuthRegisterForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!webAuthAcceptedTerms) {
+          setWebAuthFeedback('Aceite os Termos de Uso e a Política de Privacidade para criar sua conta.', '');
+          return;
+        }
+        const name = (document.getElementById('webRegName')?.value || '').trim();
+        const email = (document.getElementById('webRegEmail')?.value || '').trim();
+        const pass = document.getElementById('webRegPassword')?.value || '';
+        const confirm = document.getElementById('webRegConfirm')?.value || '';
+        if (!name) { setWebAuthFeedback('Digite seu nome.', ''); return; }
+        if (!email || !email.includes('@')) { setWebAuthFeedback('Digite um e-mail válido.', ''); return; }
+        if (pass.length < 8) { setWebAuthFeedback('A senha precisa ter no mínimo 8 caracteres.', ''); return; }
+        if (pass !== confirm) { setWebAuthFeedback('As senhas não conferem.', ''); return; }
+        if (!window.firebase?.auth) {
+          setWebAuthFeedback('Firebase Auth ainda não está pronto. Recarregue a página.', '');
+          return;
+        }
+        setWebAuthFeedback('', '');
+        setWebAuthBusy(true);
+        try {
+          const cred = await window.firebase.auth().createUserWithEmailAndPassword(email, pass);
+          if (cred?.user) {
+            await cred.user.updateProfile({ displayName: name }).catch(() => {});
+            await cred.user.sendEmailVerification().catch(() => {});
+          }
+        } catch (err) {
+          setWebAuthFeedback(translateFirebaseAuthError(err), '');
+        } finally {
+          setWebAuthBusy(false);
+        }
+      });
+
+      document.getElementById('webAuthLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (document.getElementById('webLoginEmail')?.value || '').trim();
+        const pass = document.getElementById('webLoginPassword')?.value || '';
+        if (!email || !email.includes('@')) { setWebAuthFeedback('Digite um e-mail válido.', ''); return; }
+        if (!pass) { setWebAuthFeedback('Digite sua senha.', ''); return; }
+        if (!window.firebase?.auth) {
+          setWebAuthFeedback('Firebase Auth ainda não está pronto. Recarregue a página.', '');
+          return;
+        }
+        setWebAuthFeedback('', '');
+        setWebAuthBusy(true);
+        try {
+          await window.firebase.auth().signInWithEmailAndPassword(email, pass);
+        } catch (err) {
+          setWebAuthFeedback(translateFirebaseAuthError(err), '');
+        } finally {
+          setWebAuthBusy(false);
+        }
+      });
+
+      document.getElementById('btnWebForgotPassword')?.addEventListener('click', async () => {
+        const email = (document.getElementById('webLoginEmail')?.value || '').trim();
+        if (!email || !email.includes('@')) {
+          setWebAuthFeedback('Digite seu e-mail acima para receber o link de recuperação.', '');
+          return;
+        }
+        if (!window.firebase?.auth) {
+          setWebAuthFeedback('Firebase Auth ainda não está pronto. Recarregue a página.', '');
+          return;
+        }
+        setWebAuthFeedback('', '');
+        setWebAuthBusy(true);
+        try {
+          await window.firebase.auth().sendPasswordResetEmail(email);
+          setWebAuthFeedback('', `Link de recuperação enviado para ${email}. Verifique sua caixa de entrada e spam.`);
+        } catch (err) {
+          setWebAuthFeedback(translateFirebaseAuthError(err), '');
+        } finally {
+          setWebAuthBusy(false);
+        }
+      });
+
+      window.addEventListener('popstate', enforceAuthGuard);
+      window.addEventListener('hashchange', enforceAuthGuard);
+      window.addEventListener('storage', (e) => {
+        if (e.key === WEB_AUTH_UID_KEY && !e.newValue && !isNativeAndroidShell()) {
+          signOutWebSession();
+        }
+      });
+    }
+
+    async function initWebFirebaseAuth() {
+      if (isNativeAndroidShell() || webFirebaseInitialized) return;
+      webFirebaseInitialized = true;
+      wireWebAuthUI();
+      try {
+        if (!window.firebase?.apps) {
+          await loadExternalScript('https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js');
+        }
+        if (!window.firebase?.auth) {
+          await loadExternalScript('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js');
+        }
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(WEB_FIREBASE_CONFIG);
+        }
+        const auth = window.firebase.auth();
+        await auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        const authInitFallbackTimer = setTimeout(() => {
+          if (webAuthChecking) {
+            webAuthChecking = false;
+            enforceAuthGuard();
+          }
+        }, 7000);
+        auth.getRedirectResult().catch((err) => {
+          if (err?.code) setWebAuthFeedback(translateFirebaseAuthError(err), '');
+        });
+        auth.onAuthStateChanged(async (user) => {
+          clearTimeout(authInitFallbackTimer);
+          if (user && user.uid) {
+            webAuthCurrentUser = user;
+            const token = await user.getIdToken().catch(() => '');
+            localStorage.setItem(WEB_AUTH_UID_KEY, user.uid);
+            localStorage.setItem(WEB_AUTH_EMAIL_KEY, user.email || '');
+            if (token) localStorage.setItem(WEB_AUTH_TOKEN_KEY, token);
+            const isGoogle = (user.providerData || []).some(p => p?.providerId === 'google.com');
+            const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Criador');
+            state.authStatus = {
+              signedIn: true,
+              uid: user.uid,
+              email: user.email || '',
+              displayName,
+              photoUrl: user.photoURL || '',
+              accountType: isGoogle ? 'google' : 'email',
+              driveConnected: false
+            };
+            resetScopedDB();
+            webAuthChecking = false;
+            enforceAuthGuard();
+            updateCloudAuthUI(state.authStatus);
+            switchHomeTab(state.homeTab || 'library');
+            await loadRecentProjects();
+          } else {
+            webAuthCurrentUser = null;
+            clearWebSessionStorage();
+            state.authStatus = {
+              signedIn: false,
+              uid: '',
+              email: '',
+              displayName: '',
+              photoUrl: '',
+              accountType: 'google',
+              driveConnected: false
+            };
+            state.project = null;
+            state.libraryItems = [];
+            resetScopedDB();
+            webAuthChecking = false;
+            enforceAuthGuard();
+            updateCloudAuthUI(state.authStatus);
+          }
+        });
+      } catch (err) {
+        webAuthChecking = false;
+        enforceAuthGuard();
+        setWebAuthFeedback('Não foi possível conectar ao Firebase Auth. Verifique sua conexão e recarregue a página.', '');
+      }
+    }
+
     // Init
     setupPanelScrollbar();
     setupFxDragAndDrop();
@@ -19025,13 +19998,20 @@
     setupTimelineScrubbing();
     setupCanvasInteraction();
     setupDesktopExperience();
-    if (window.AndroidBridge?.getAuthStatusJson) {
+
+    if (isNativeAndroidShell()) {
       try { updateCloudAuthUI(JSON.parse(window.AndroidBridge.getAuthStatusJson())); } catch (_) {}
+      enforceAuthGuard();
+      loadFavoriteFilters();
+      renderIgFilterStripBar();
+      if (isAuthenticatedSession()) {
+        switchHomeTab('library');
+        loadRecentProjects();
+      }
+    } else {
+      enforceAuthGuard();
+      initWebFirebaseAuth();
     }
-    loadFavoriteFilters();
-    renderIgFilterStripBar();
-    switchHomeTab('library');
-    loadRecentProjects();
   })();
   </script>
 </body>

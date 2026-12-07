@@ -56,7 +56,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.auth.EmailAuthHelper
-import com.example.auth.attemptAutoSignIn
 import com.example.auth.authStateFlow
 import com.example.auth.onGoogleSignInClicked
 import com.example.auth.signOutWithCleanup
@@ -136,16 +135,6 @@ fun EditorProHostScreen(onExitApp: () -> Unit) {
   var authErrorMessage by remember { mutableStateOf<String?>(null) }
   var isGoogleAuthBusy by remember { mutableStateOf(false) }
   var pendingDrivePromptForUid by remember { mutableStateOf<String?>(null) }
-
-  LaunchedEffect(Unit) {
-    attemptAutoSignIn(
-      context = context,
-      credentialManager = credentialManager,
-      onAuthSuccess = {},
-      onUnauthenticated = {},
-      scope = scope,
-    )
-  }
 
   val user = currentUser
   if (user == null) {
