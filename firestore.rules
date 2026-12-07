@@ -1,0 +1,184 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.email is string && data.email.size() <= 254 &&
+             (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1024)) &&
+             data.accountType in ['google', 'email'] &&
+             data.driveConnected is bool &&
+             data.libraryFolderCreated is bool &&
+             (!('termsVersion' in data) || (data.termsVersion is string && data.termsVersion.size() >= 1 && data.termsVersion.size() <= 32)) &&
+             (!('termsAcceptedAt' in data) || (data.termsAcceptedAt is timestamp && data.termsAcceptedAt <= request.time)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMediaItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+             data.mediaType in ['video', 'image', 'audio', 'music'] &&
+             data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 100 &&
+             (data.durationSec is int || data.durationSec is float) && data.durationSec >= 0 && data.durationSec <= 86400 &&
+             data.sizeBytes is int && data.sizeBytes >= 0 &&
+             data.width is int && data.width >= 0 && data.width <= 16384 &&
+             data.height is int && data.height >= 0 && data.height <= 16384 &&
+             data.fps is int && data.fps >= 1 && data.fps <= 240 &&
+             data.favorite is bool &&
+             data.trashed is bool &&
+             data.projectIds is list && data.projectIds.size() <= 50 &&
+             (data.projectIds.size() == 0 || data.projectIds[0] is string) &&
+             (!('primaryProjectId' in data) || (data.primaryProjectId is string && data.primaryProjectId.size() <= 128)) &&
+             (!('primaryProjectName' in data) || (data.primaryProjectName is string && data.primaryProjectName.size() <= 120)) &&
+             (!('thumbnailDataUrl' in data) || (data.thumbnailDataUrl is string && data.thumbnailDataUrl.size() <= 160000)) &&
+             (!('inlineDataUrl' in data) || (data.inlineDataUrl is string && data.inlineDataUrl.size() <= 600000)) &&
+             (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 512)) &&
+             (!('storageDownloadUrl' in data) || (data.storageDownloadUrl is string && data.storageDownloadUrl.size() <= 2048)) &&
+             (!('driveFileId' in data) || (data.driveFileId is string && data.driveFileId.size() <= 256)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidEditorProject(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.aspectRatio in ['9:16', '16:9', '1:1'] &&
+             (data.durationSec is int || data.durationSec is float) && data.durationSec >= 0 && data.durationSec <= 86400 &&
+             data.trashed is bool &&
+             (!('thumbnailDataUrl' in data) || (data.thumbnailDataUrl is string && data.thumbnailDataUrl.size() <= 160000)) &&
+             data.projectJson is string && data.projectJson.size() >= 2 && data.projectJson.size() <= 300000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'email', 'accountType',
+                         'driveConnected', 'libraryFolderCreated',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'email', 'photoUrl',
+                         'accountType', 'driveConnected', 'libraryFolderCreated',
+                         'termsVersion', 'termsAcceptedAt',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'email', 'photoUrl', 'accountType',
+                         'driveConnected', 'libraryFolderCreated',
+                         'termsVersion', 'termsAcceptedAt', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/media_items/{mediaId} {
+      allow get: if isOwner(userId) && isValidId(mediaId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(mediaId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'mediaType', 'mimeType',
+                         'durationSec', 'sizeBytes', 'width', 'height',
+                         'fps', 'favorite', 'trashed', 'projectIds',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'mediaType', 'mimeType',
+                         'durationSec', 'sizeBytes', 'width', 'height',
+                         'fps', 'favorite', 'trashed', 'projectIds',
+                         'primaryProjectId', 'primaryProjectName',
+                         'thumbnailDataUrl', 'inlineDataUrl',
+                         'storagePath', 'storageDownloadUrl', 'driveFileId',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMediaItem(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(mediaId) &&
+                       isValidMediaItem(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'favorite', 'trashed', 'projectIds',
+                         'primaryProjectId', 'primaryProjectName',
+                         'thumbnailDataUrl', 'inlineDataUrl',
+                         'storagePath', 'storageDownloadUrl', 'driveFileId',
+                         'durationSec', 'sizeBytes', 'width', 'height', 'fps',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(mediaId);
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'aspectRatio', 'durationSec',
+                         'trashed', 'projectJson', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'aspectRatio', 'durationSec',
+                         'trashed', 'thumbnailDataUrl', 'projectJson',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidEditorProject(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       isValidEditorProject(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'aspectRatio', 'durationSec', 'trashed',
+                         'thumbnailDataUrl', 'projectJson', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(projectId);
+    }
+  }
+}

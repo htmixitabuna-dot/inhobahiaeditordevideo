@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and personal media library configuration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["google", "email"],
+          "description": "Authentication provider type used to create the account."
+        },
+        "driveConnected": {
+          "type": "boolean",
+          "description": "Whether Google Drive backup authorization has been granted."
+        },
+        "libraryFolderCreated": {
+          "type": "boolean",
+          "description": "Whether the user's personal Media Library folder is initialized."
+        },
+        "termsVersion": {
+          "type": "string",
+          "description": "Version of the Terms of Use and Privacy Policy accepted by the user."
+        },
+        "termsAcceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user accepted the current Terms of Use and Privacy Policy."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "accountType",
+        "driveConnected",
+        "libraryFolderCreated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Metadata and storage references for a user's persistent media library item (video, image, audio, or music).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display filename of the media asset."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["video", "image", "audio", "music"],
+          "description": "Category of the uploaded media."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type of the asset."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Duration in seconds (0 for images)."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Original file size in bytes."
+        },
+        "width": {
+          "type": "integer",
+          "description": "Pixel width of video or image."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Pixel height of video or image."
+        },
+        "fps": {
+          "type": "integer",
+          "description": "Frames per second for video assets."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the user starred this media item as favorite."
+        },
+        "trashed": {
+          "type": "boolean",
+          "description": "Whether the item is currently in Trash (Lixeira)."
+        },
+        "projectIds": {
+          "type": "array",
+          "description": "Bounded list of project IDs associated with this media asset."
+        },
+        "primaryProjectId": {
+          "type": "string",
+          "description": "Optional primary project folder ID."
+        },
+        "primaryProjectName": {
+          "type": "string",
+          "description": "Optional primary project folder display name."
+        },
+        "thumbnailDataUrl": {
+          "type": "string",
+          "description": "Optional compact JPEG data URL thumbnail."
+        },
+        "inlineDataUrl": {
+          "type": "string",
+          "description": "Optional compact base64 data URL for cross-device media restoration."
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Optional Firebase Storage path (/usuarios/{uid}/videos/{file})."
+        },
+        "storageDownloadUrl": {
+          "type": "string",
+          "description": "Optional Firebase Storage download URL."
+        },
+        "driveFileId": {
+          "type": "string",
+          "description": "Optional Google Drive file ID where this media is backed up."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "mediaType",
+        "mimeType",
+        "durationSec",
+        "sizeBytes",
+        "width",
+        "height",
+        "fps",
+        "favorite",
+        "trashed",
+        "projectIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EditorProject": {
+      "title": "EditorProject",
+      "description": "User video editing project metadata and serialized timeline configuration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1"],
+          "description": "Canvas aspect ratio."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Total timeline duration in seconds."
+        },
+        "trashed": {
+          "type": "boolean",
+          "description": "Whether the project is in Trash (Lixeira)."
+        },
+        "thumbnailDataUrl": {
+          "type": "string",
+          "description": "Optional compact JPEG data URL thumbnail."
+        },
+        "projectJson": {
+          "type": "string",
+          "description": "Serialized timeline project JSON referencing media sourceIds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "aspectRatio",
+        "durationSec",
+        "trashed",
+        "projectJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document linked to personal Media Library."
+    },
+    "/users/{userId}/media_items/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Per-user saved media library items synced across devices."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/EditorProject" },
+      "description": "Per-user saved video projects synced across devices."
+    }
+  }
+}

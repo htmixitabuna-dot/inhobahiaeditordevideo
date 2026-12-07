@@ -1,0 +1,6 @@
+{
+  "name": "Editor Pro Inho Bahia",
+  "description": "Editor de vídeo profissional estilo CapCut Pro em português com timeline multi-trilhas, filtros, efeitos, texto animado, legenda automática, músicas e exportação MP4 sem marca d'água.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
